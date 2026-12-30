@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tennis-contact"
+version = "0.1.0"
+description = "Forehand contact-point analysis from a rear-view tennis video."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "onnxruntime>=1.17",
+    "opencv-python>=4.9",
+    "rtmlib>=0.0.13",
+]
+
+[project.optional-dependencies]
+web = [
+    "anthropic>=2,<3",
+    "gradio>=6,<7",
+    "python-dotenv>=1",
+]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
